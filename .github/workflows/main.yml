@@ -83,19 +83,22 @@ jobs:
       C* ${{ matrix.server_versions.cassandra }},
       Scylla ${{ matrix.server_versions.scylla }})
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runtime.os }}
 
     strategy:
       fail-fast: false
 
       matrix:
         runtime:
-          # Oldest supported versions.
+          # Oldest supported versions. There are no OTP 25 builds for Ubuntu 26.04
+          # (the current ubuntu-latest).
           - otp: "25.3"
             elixir: "1.17.3"
+            os: ubuntu-24.04
           # Latest supported versions.
           - otp: "29.0.3"
             elixir: "1.20"
+            os: ubuntu-latest
 
         server_versions:
           - cassandra: "3"
